@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER x VIBE-CATCH: 울트라 융합 AI 비주얼 & 쇼핑 엔진</title>
+    <!-- 테일윈드 CSS 로드 (미래지향적 디자인 프리셋) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 현대적이고 정교한 폰트 구성 (구글 폰트) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- 사이버네틱 아이콘을 위한 폰트어썸 로드 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030306;
+            overflow-x: hidden;
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .font-code {
+            font-family: 'Fira Code', monospace;
+        }
+        /* 실시간 네온 글로우 효과 */
+        .neon-border-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3), inset 0 0 10px rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.5);
+        }
+        .neon-border-magenta {
+            box-shadow: 0 0 15px rgba(217, 70, 239, 0.3), inset 0 0 10px rgba(217, 70, 239, 0.1);
+            border: 1px solid rgba(217, 70, 239, 0.5);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.8);
+        }
+        .neon-text-magenta {
+            text-shadow: 0 0 8px rgba(217, 70, 239, 0.8);
+        }
+        /* 입체적 유리 모피즘 디자인 패널 */
+        .glass-panel {
+            background: rgba(10, 10, 16, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* 사이버 펑크 스타일 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(5, 5, 8, 0.9);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.4);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(217, 70, 239, 0.6);
+        }
+        /* 맥동 맥스 웨어러블 링 애니메이션 */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 0.3; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .pulse-ring-active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(217, 70, 239, 0.6);
+            border-radius: 50%;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+        }
+        /* 스캔 라인 이펙트 */
+        @keyframes scanline-move {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+        .ai-scan-overlay::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.8), transparent);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+            animation: scanline-move 3s linear infinite;
+            left: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="text-gray-100 select-none antialiased">
+
+    <!-- AI 오디오/스마트 스캔 반응형 백그라운드 캔버스 -->
+    <div class="fixed inset-0 w-full h-full -z-20 overflow-hidden bg-black">
+        <canvas id="generativeCanvas" class="w-full h-full block opacity-80 transition-opacity duration-1000"></canvas>
+    </div>
+    
+    <!-- 배터리 절약을 위한 초절전 OLED 암전 가림막 -->
+    <div id="darkOverlay" class="fixed inset-0 w-full h-full -z-10 bg-black bg-opacity-20 pointer-events-none transition-all duration-700"></div>
+
+    <!-- 로컬 오프라인 오디오 파이프라인 전용 숨겨진 엘리먼트 -->
+    <audio id="localAudioPlayer" class="hidden" loop></audio>
+
+    <!-- 최첨단 융합 엔진 메인 헤더 HUD -->
+    <nav class="sticky top-0 z-40 backdrop-blur-xl bg-black/40 border-b border-white/5 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                <i class="fa-solid fa-circle-nodes text-white text-lg animate-pulse"></i>
+            </div>
+            <div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-orbitron text-xl font-black tracking-widest bg-gradient-to-r from-cyan-400 via-indigo-300 to-fuchsia-500 bg-clip-text text-transparent">AETHER x VIBE-CATCH</span>
+                    <span class="px-2 py-0.5 rounded text-[8px] font-code bg-red-500/20 text-red-400 border border-red-500/30">ULTRALINK PRO</span>
+                </div>
+                <span class="block text-[9px] font-code text-cyan-400/80 tracking-wider">차세대 오프라인 신경망 오디오 비주얼 쇼핑 통합 플랫폼</span>
+            </div>
+        </div>
+        
+        <!-- 실시간 시스템 가동 현황 HUD -->
+        <div class="hidden lg:flex items-center space-x-6 text-xs font-code">
+            <div id="connectionStatus" class="flex items-center space-x-2 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1.5 rounded-full">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span>오프라인 보안 허브 로컬 디코딩 가동중</span>
+            </div>
+
+            <!-- 웨어러블 디바이스 동기화 램프 -->
+            <div class="flex items-center space-x-2 bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20 px-3 py-1.5 rounded-full">
+                <i class="fa-solid fa-heart-pulse animate-pulse"></i>
+                <span id="navHeartRateText">웨어러블 바이오-동조 활성 (72 BPM)</span>
+            </div>
+
+            <!-- 배터리 전력 절감 비율 모니터 -->
+            <div id="powerSaverStatus" class="flex items-center space-x-2 bg-gray-800/80 border border-gray-700/60 px-3 py-1.5 rounded-full">
+                <i class="fa-solid fa-battery-three-quarters text-emerald-400" id="batteryIcon"></i>
+                <span id="powerSaverText">NPU 전력 최적화: 대기</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 대시보드 그리드 레이아웃 -->
+    <main class="max-w-[1600px] mx-auto px-4 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6 relative z-10">
+        
+        <!-- 좌측 컬럼: AI 신경망 관제판, 음성 분석기, 바이오 피드백 데스크 (XL 기어 5칸 차지) -->
+        <section class="xl:col-span-5 space-y-6 flex flex-col justify-start">
+            
+            <!-- 통합 플랫폼 모드 컨트롤러 -->
+            <div class="glass-panel rounded-3xl p-6 shadow-2xl relative overflow-hidden border border-white/10">
+                <div class="text-xs font-code text-cyan-400 uppercase tracking-wider mb-2">통합 서비스 모드 대전환</div>
+                <h3 class="text-lg font-orbitron font-bold text-white mb-4">어떤 종류의 힙함을 즐기시겠습니까?</h3>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="switchToAetherBtn" class="flex flex-col items-center justify-center p-4 rounded-2xl border bg-gradient-to-tr from-cyan-950/40 to-cyan-900/10 border-cyan-500/30 text-cyan-400 hover:scale-[1.02] transition-all duration-300">
+                        <i class="fa-solid fa-circle-waveform text-3xl mb-2 text-cyan-400"></i>
+                        <span class="font-bold text-sm">에테르 뮤직 엔진</span>
+                        <span class="text-[9px] text-gray-400 mt-1">실시간 자가 작곡 및 미디어 아트</span>
+                    </button>
+                    <button id="switchToVibeBtn" class="flex flex-col items-center justify-center p-4 rounded-2xl border bg-black/40 border-gray-800 text-gray-400 hover:border-fuchsia-500/30 hover:text-fuchsia-400 hover:scale-[1.02] transition-all duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles text-3xl mb-2"></i>
+                        <span class="font-bold text-sm">바이브 캐치 쇼핑</span>
+                        <span class="text-[9px] text-gray-500 mt-1">소셜 피드 AI 최저가 실시간 포착</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 미래형 고감도 지능형 AI 제어 인터페이스 -->
+            <div class="glass-panel rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between border border-white/10">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-fuchsia-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <div class="text-[10px] font-code text-cyan-400 uppercase tracking-widest mb-1">인공지능 초연결 주파수 & 취향 인식기</div>
+                        <h2 id="aiPromptTitle" class="text-xl font-bold text-white tracking-tight">"무엇을 하고 싶으신가요?"</h2>
+                    </div>
+                    <span id="engineStatusTag" class="px-2 py-0.5 rounded text-[9px] font-code bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 uppercase">온디바이스 최상위 보안 가동</span>
+                </div>
+
+                <!-- 음성 마이크 및 실시간 주파수 텍스트 인터랙션 -->
+                <div class="my-4 py-4 flex flex-col items-center justify-center bg-black/50 rounded-2xl p-4 border border-white/5 relative">
+                    <div id="neuralArtStatus" class="text-xs font-code text-gray-300 text-center z-10 max-w-sm leading-relaxed mb-4">
+                        "차분한 명상 노래", "힙한 스트릿 패션 찾아줘", "심박수 올려줘" 등을 수동으로 입력하거나 마이크 단추를 눌러 말씀하세요.
+                    </div>
+                    
+                    <!-- 오프라인 원클릭 AI 분위기 전용 커맨더 -->
+                    <div class="flex flex-wrap justify-center gap-1.5 z-10">
+                        <button onclick="processSystemCommand('우주 명상')" class="text-[10px] px-2.5 py-1.5 rounded-full bg-cyan-950/40 text-cyan-400 border border-cyan-500/20 hover:bg-cyan-500 hover:text-black transition-all">🌌 우주 명상</button>
+                        <button onclick="processSystemCommand('힙한 스트릿 패션')" class="text-[10px] px-2.5 py-1.5 rounded-full bg-fuchsia-950/40 text-fuchsia-400 border border-fuchsia-500/20 hover:bg-fuchsia-500 hover:text-white transition-all">👕 힙한 패션</button>
+                        <button onclick="processSystemCommand('레트로 사이버펑크')" class="text-[10px] px-2.5 py-1.5 rounded-full bg-orange-950/40 text-orange-400 border border-orange-500/20 hover:bg-orange-500 hover:text-black transition-all">🌆 사이버 웨이브</button>
+                        <button onclick="processSystemCommand('완전한 침묵과 절전')" class="text-[10px] px-2.5 py-1.5 rounded-full bg-red-950/40 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white transition-all">🔋 초절전 모드</button>
+                    </div>
+
+                    <div id="neuralScanLine" class="hidden absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_rgba(6,182,212,1)] opacity-70"></div>
+                </div>
+
+                <!-- 터치 컨트롤러 및 수동 텍스트 명령어 패널 -->
+                <div class="flex flex-col md:flex-row items-center gap-4 mt-2">
+                    <div class="relative flex items-center bg-black/60 border border-white/10 rounded-xl px-3 py-2.5 flex-grow w-full">
+                        <input type="text" id="manualCommandInput" placeholder="여기에 명령어나 궁금한 상품 타이핑..." class="bg-transparent text-xs text-gray-100 placeholder-gray-600 focus:outline-none w-full font-code">
+                        <button id="manualCommandBtn" class="text-cyan-400 hover:text-fuchsia-500 transition-colors p-1" title="전송">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- 오라클 스타일 입체 마이크 버튼 -->
+                    <div class="relative flex items-center justify-center flex-shrink-0">
+                        <button id="voiceRecBtn" class="relative w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300 focus:outline-none">
+                            <i id="micIcon" class="fa-solid fa-microphone text-sm"></i>
+                        </button>
+                        <div id="pulseRing" class="absolute inset-0 w-12 h-12 pointer-events-none rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 갤럭시/애플워치 생체 바이오 피드백 동기화 모듈 -->
+            <div class="glass-panel rounded-3xl p-6 shadow-2xl relative overflow-hidden border border-white/10">
+                <div class="flex justify-between items-center mb-4 border-b border-white/5 pb-3">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-heart-pulse text-rose-500 animate-pulse text-lg"></i>
+                        <span class="font-orbitron font-semibold text-white tracking-wide text-sm">웨어러블 생체 바이오 신호 연동</span>
+                    </div>
+                    <span class="text-[9px] font-code bg-red-500/10 text-red-400 border border-red-500/20 px-2 py-0.5 rounded">스마트 스캔 매핑</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-black/50 border border-white/5 p-4 rounded-2xl flex flex-col justify-between">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] text-gray-400 font-code uppercase">현재 실시간 심박수</span>
+                            <i class="fa-solid fa-wave-square text-rose-400 text-xs animate-pulse"></i>
+                        </div>
+                        <div class="flex items-baseline space-x-1.5 my-3">
+                            <span id="heartRateVal" class="text-3xl font-bold text-rose-400 font-orbitron">72</span>
+                            <span class="text-xs text-gray-500 font-code">BPM</span>
+                        </div>
+                        <input type="range" id="heartRateSlider" min="50" max="150" value="72" class="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-rose-500">
+                    </div>
+
+                    <div class="bg-black/50 border border-white/5 p-4 rounded-2xl flex flex-col justify-between text-xs">
+                        <span class="text-[10px] text-gray-400 font-code uppercase mb-1">인공지능 피드백 분석 결과</span>
+                        <div class="mb-2">
+                            <span class="text-gray-400">자율신경계 반응:</span>
+                            <span id="tensionVal" class="font-bold text-cyan-400">자연스러운 릴렉스 모드</span>
+                        </div>
+                        <div class="text-[10px] text-gray-500 leading-normal">
+                            심박수에 동조해 음악 장조의 템포(BPM) 및 제너레이티브 그래픽 스핀 주기가 가변 제어되며, 추천되는 패션 및 라이프 스타일 상품 큐레이션 범위가 자동으로 확장됩니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 초절전 에코 NPU 전력 최적화 관리 시스템 -->
+            <div class="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-leaf text-lg animate-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white text-sm">초절전 에코-NPU 배터리 차단 가드</h3>
+                            <p class="text-[11px] text-gray-400 mt-0.5">화소 발광을 극소화하여 스마트폰/태블릿 디바이스 전력 소모를 75% 아낍니다.</p>
+                        </div>
+                    </div>
+                    
+                    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                        <input type="checkbox" id="batterySaverToggle" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-gray-400 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500 peer-checked:after:bg-white"></div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 우측 컬럼: 유동적 메인 덱 (AETHER 음악 캔버스 OR VIBE-CATCH 쇼핑 피드) -->
+        <section class="xl:col-span-7 space-y-6">
+
+            <!-- ================= 모드 1: AETHER (에테르) 오디오-비주얼 대시보드 ================= -->
+            <div id="aetherViewContainer" class="space-y-6">
+                
+                <!-- 미래형 사운드 컨트롤 데크 -->
+                <div class="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div id="deckArtCover" class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-600 p-0.5 shadow-lg relative flex items-center justify-center overflow-hidden">
+                                <div class="w-full h-full bg-black/80 rounded-2xl flex items-center justify-center">
+                                    <i id="deckCoverIcon" class="fa-solid fa-music text-2xl text-cyan-400/80"></i>
+                                </div>
+                                <div id="spinningDisc" class="hidden absolute inset-0 w-full h-full bg-black/70 rounded-full border-2 border-dashed border-cyan-400 animate-spin" style="animation-duration: 6s;"></div>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-code text-cyan-400 tracking-wider block mb-0.5" id="currentTrackMood">스페이스 앰비언트 스펙트럼</span>
+                                <h4 class="text-base font-bold text-white tracking-tight truncate max-w-[240px]" id="currentTrackTitle">에테르 무소유 우주 궤도</h4>
+                                <p class="text-xs text-gray-400 truncate" id="currentTrackArtist">로컬 오프라인 주파수 자가 합성 오케스트라</p>
+                            </div>
+                        </div>
+
+                        <!-- 100% 온디바이스 로컬 MP3 파일 탑재부 -->
+                        <div class="bg-gradient-to-r from-cyan-950/20 to-indigo-950/20 border border-dashed border-white/10 hover:border-cyan-500/40 rounded-xl p-3 text-center cursor-pointer transition-colors relative flex-grow lg:flex-grow-0 lg:w-64" id="dropzone">
+                            <input type="file" id="localAudioFile" accept="audio/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            <i class="fa-solid fa-file-arrow-up text-cyan-400 text-sm mb-1"></i>
+                            <h5 class="text-[11px] font-bold text-gray-200">인터넷 무관 내 기기 음악 로드</h5>
+                            <p class="text-[9px] text-gray-500 mt-0.5">MP3, WAV 드래그 시 로컬 디코더와 이퀄라이저 즉시 동기화</p>
+                        </div>
+                    </div>
+
+                    <!-- 실시간 오디오 3D 스펙트럼 시각화 오버레이 -->
+                    <div class="bg-black/50 border border-white/5 rounded-2xl p-4 mb-6 h-24 flex items-end justify-between overflow-hidden relative">
+                        <span class="absolute top-2 left-3 text-[9px] font-code text-gray-500">로컬 기기 무손실 주파수 분석 이퀄라이저 (REALTIME SPECTRUM)</span>
+                        <div id="audioSpectrumContainer" class="w-full h-full pt-4 flex items-end justify-between gap-[2px]">
+                            <!-- 스펙트럼 막대 동적 삽입 영역 -->
+                        </div>
+                    </div>
+
+                    <!-- 타임라인 및 마스터 재생 콘솔 -->
+                    <div class="space-y-4">
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[11px] font-code text-gray-500">
+                                <span id="currentTimeText">0:00</span>
+                                <span id="durationText">3:00</span>
+                            </div>
+                            <div class="h-1 w-full bg-gray-800 rounded-full overflow-hidden cursor-pointer relative" id="progressBar">
+                                <div id="progressFill" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-fuchsia-500 w-0"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center space-x-6 pt-2">
+                            <button id="prevTrackBtn" class="text-gray-400 hover:text-white transition-colors text-lg p-2" title="이전 음악">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button id="playPauseBtn" class="w-14 h-14 rounded-full bg-cyan-500 hover:bg-cyan-400 text-black flex items-center justify-center text-xl transition-all shadow-lg shadow-cyan-500/20 cursor-pointer" title="재생 / 일시정지">
+                                <i id="playIcon" class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                            <button id="nextTrackBtn" class="text-gray-400 hover:text-white transition-colors text-lg p-2" title="다음 음악">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 나만의 오프라인 플레이리스트 조립 데스크 -->
+                <div class="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-orbitron font-semibold text-white text-sm tracking-widest">나만의 오프라인 재생 스타일 리스트</h3>
+                        <button id="addNewTrackBtn" class="text-xs bg-gray-800 hover:bg-gray-700 text-cyan-400 px-3 py-1.5 rounded-xl border border-gray-700/50 flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus text-[10px]"></i> 새 커스텀 스타일 조립
+                        </button>
+                    </div>
+
+                    <div id="playlistContainer" class="space-y-2.5 max-h-[250px] overflow-y-auto pr-1">
+                        <!-- 동적 주파수 리스트 삽입 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= 모드 2: VIBE-CATCH (바이브 캐치) 인공지능 쇼핑 피드 ================= -->
+            <div id="vibeViewContainer" class="hidden space-y-6">
+                
+                <!-- 인스타/유튜브형 숏폼 피드 폰 시뮬레이터 쉘 -->
+                <div class="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4 border-b border-white/5 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+                            </span>
+                            <span class="font-orbitron text-xs font-bold text-white uppercase tracking-wider">VIBE-CATCH 실시간 AI 비주얼 피드</span>
+                        </div>
+                        <div class="flex space-x-1.5">
+                            <button id="triggerAIScanBtn" class="bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-magnifying-glass-retro"></i> AI 상품 레이더 스캔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 스마트 가상 비디오 레이아웃 영역 -->
+                    <div class="relative w-full aspect-[16/10] md:aspect-[16/9] bg-black rounded-2xl overflow-hidden border border-white/10" id="videoFrameContainer">
+                        
+                        <!-- 가상 비주얼 렌더링용 캔버스 (유튜브/인스타 영상 대용 3D/2D 프리미엄 루핑) -->
+                        <div class="absolute inset-0 w-full h-full bg-slate-950 flex items-center justify-center">
+                            <!-- 로컬 가상 비디오 백그라운드 (미려한 시각 루핑 라이트) -->
+                            <div id="reelsAnimationBackground" class="absolute inset-0 bg-gradient-to-br from-indigo-950 via-slate-900 to-fuchsia-950 transition-all duration-1000"></div>
+                            
+                            <!-- 피드 내부 가상 미니어처 아바타/테마 렌더링 -->
+                            <div class="absolute text-center z-10 p-4">
+                                <div id="reelsCenterGraphic" class="w-24 h-24 mx-auto rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-3 animate-bounce">
+                                    <i id="reelsCenterIcon" class="fa-solid fa-glasses text-4xl text-cyan-400"></i>
+                                </div>
+                                <h3 id="reelsTitle" class="text-base font-bold text-white tracking-wide">하이테크 사이버-글래스 테마</h3>
+                                <p id="reelsSubtitle" class="text-[11px] text-gray-400 mt-1 max-w-xs mx-auto">전 세계 테크 힙스터들이 주목하는 독보적인 네온 아우라 연출</p>
+                            </div>
+                        </div>
+
+                        <!-- 비디오 제어 레이블 오버레이 (인스타 릴스 느낌 물씬) -->
+                        <div class="absolute bottom-4 left-4 z-20 max-w-md bg-black/60 backdrop-blur-md p-3.5 rounded-xl border border-white/5">
+                            <div class="flex items-center space-x-2 mb-1.5">
+                                <div class="w-6 h-6 rounded-full bg-cyan-400 flex items-center justify-center text-black text-[10px] font-bold">A</div>
+                                <span class="text-xs font-bold text-white">@AETHER_HIPSTER</span>
+                            </div>
+                            <p id="reelsCaption" class="text-xs text-gray-300">"오늘자 가장 핫한 고프코어 및 스트릿 룩 테마 정리해 드립니다. 하단 AI 스캔 버튼을 누르시면 가격이 즉시 튀어나옵니다."</p>
+                        </div>
+
+                        <!-- AI 스캔 가동 시 활성화되는 레이더 오버레이 및 랜드마크 스티커들 -->
+                        <div id="aiScanOverlay" class="hidden absolute inset-0 bg-cyan-500/5 transition-opacity duration-300 ai-scan-overlay z-10 pointer-events-none"></div>
+                        
+                        <!-- AI가 스캔해낸 부착형 제품 태그들 (가상 레이더 좌표 점) -->
+                        <div id="productTagContainer" class="absolute inset-0 z-30 pointer-events-none">
+                            <!-- 실시간으로 동적 삽입됨 -->
+                        </div>
+                    </div>
+
+                    <!-- 피드 다음/이전 전환 버튼 -->
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="text-[10px] font-code text-gray-500">※ 모바일에서는 위아래로 쓸어 올리듯 인스타 릴스를 경험하세요.</span>
+                        <div class="flex space-x-2">
+                            <button id="prevFeedBtn" class="bg-gray-800 hover:bg-gray-700 text-white text-xs px-3 py-1.5 rounded-lg border border-white/5">
+                                <i class="fa-solid fa-chevron-up"></i> 이전 피드
+                            </button>
+                            <button id="nextFeedBtn" class="bg-gray-800 hover:bg-gray-700 text-white text-xs px-3 py-1.5 rounded-lg border border-white/5">
+                                다음 피드 <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 취향 밀착 맞춤형 AI 인공지능 쇼핑 제안 보드 -->
+                <div class="glass-panel rounded-3xl p-6 shadow-2xl border border-white/10">
+                    <h3 class="font-orbitron font-semibold text-white text-sm tracking-wider mb-4">현재 분위기/생체 비례 취향 추천 컬렉션</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="curatedProductsGrid">
+                        <!-- AI 맞춤 상품이 동적으로 렌더링됩니다 -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="max-w-7xl mx-auto px-4 pb-12 pt-6 text-center text-gray-500 text-[10px] font-code border-t border-gray-900">
+        <p class="mb-1.5">에테르 x 바이브 캐치 융합 플랫폼은 외부 데이터 서버 연동을 원하지 않을 경우 기기 내부에서 100% 독립 동작하도록 최적화되어 있습니다.</p>
+        <p>&copy; 2026 AETHER LAB & VIBE-CATCH Corp. All Rights Reserved.</p>
+    </footer>
+
+    <!-- 나만의 고유 스타일 조립 모달 -->
+    <div id="newMoodModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gray-950 border border-white/10 rounded-3xl p-6 max-w-md w-full shadow-2xl relative">
+            <button id="closeModalBtn" class="absolute top-4 right-4 text-gray-500 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-orbitron font-semibold text-lg text-white mb-4">나만의 신경망 음악 스타일 빌드</h3>
+            
+            <div class="space-y-4 font-code text-xs">
+                <div>
+                    <label class="block text-gray-400 mb-1">스타일 감정 태그 명칭</label>
+                    <input type="text" id="modalMoodName" placeholder="예: 한겨울 노을녘, 메가폴리스 사이버펑크" class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-gray-200 focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-1">합성 비트 템포 (BPM)</label>
+                    <input type="number" id="modalMoodBpm" min="40" max="180" value="100" class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-gray-200 focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-1">인터랙티브 그래픽 비주얼 스키마</label>
+                    <select id="modalVisualTheme" class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-gray-200 focus:outline-none focus:border-cyan-400">
+                        <option value="COSMIC_NEBULA">우주 성운 테마 (느리고 부드러운 가습 플로우)</option>
+                        <option value="CYBER_MATRIX">사이버 매트릭스 테마 (테크니컬 노드 연결 격자망)</option>
+                        <option value="NEON_SUNSET">네온 선셋 테마 (80s 지평선 그라데이션)</option>
+                        <option value="PLASMA_FIRE">플라스마 화력 테마 (심박 연동 맹렬한 광선)</option>
+                    </select>
+                </div>
+                <button id="modalSaveBtn" class="w-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 hover:opacity-90 text-black font-semibold py-3 rounded-xl tracking-wider uppercase font-orbitron mt-2">
+                    신규 신경망 주파수 빌드 및 재생
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1-TAP 간편 결제 팝업창 -->
+    <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-gray-950 border border-white/10 rounded-3xl p-6 max-w-sm w-full shadow-2xl relative text-center">
+            <button id="closeCheckoutBtn" class="absolute top-4 right-4 text-gray-500 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-4 border border-emerald-500/30">
+                <i class="fa-solid fa-credit-card text-2xl animate-pulse"></i>
+            </div>
+            <h3 class="font-orbitron font-semibold text-lg text-white mb-1">1-TAP 간편 주문 확인</h3>
+            <p class="text-xs text-gray-400 mb-6">원하는 타사 통합인증 필요 없이 바로 안전 배송을 준비합니다.</p>
+            
+            <div class="bg-black/60 border border-white/5 rounded-2xl p-4 text-left space-y-2 text-xs font-code mb-6">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">선택 상품:</span>
+                    <span class="text-white font-bold" id="checkoutProductName">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">실시간 판매가:</span>
+                    <span class="text-cyan-400 font-bold" id="checkoutProductPrice">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">배송 수단:</span>
+                    <span class="text-emerald-400">당일 밤 도착 보장 특송</span>
+                </div>
+            </div>
+
+            <button id="completePurchaseBtn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-3.5 rounded-xl text-xs uppercase tracking-widest font-orbitron">
+                1초 즉시 승인 및 최종 결제
+            </button>
+        </div>
+    </div>
+
+    <!-- 인스턴트 가상 토스트 알림창 -->
+    <div id="customNotification" class="fixed bottom-6 right-6 z-50 bg-gray-950/90 border border-cyan-500/30 backdrop-blur-xl px-5 py-3 rounded-2xl flex items-center space-x-3 text-sm font-code text-cyan-300 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none shadow-2xl">
+        <i class="fa-solid fa-circle-info text-cyan-400" id="notificationIcon"></i>
+        <span id="notificationText">알림 메시지</span>
+    </div>
+
+    <script>
+        // 한국어 탑재용 에테르 프리셋 음원 데이터베이스
+        const playlistPresets = [
+            {
+                id: "mood_cosmic",
+                title: "에테르 성운 초공간 표류",
+                artist: "AI 로컬 신경망",
+                mood: "COSMIC_NEBULA",
+                bpm: 60,
+                color: "from-cyan-500 via-sky-500 to-blue-600",
+                desc: "우주 저 멀리의 몽환적인 중력장을 시각화한 명상 주파수",
+                leadType: "sine"
+            },
+            {
+                id: "mood_cyber",
+                title: "사이버네틱 메가 디스크",
+                artist: "AI 로컬 신경망",
+                mood: "CYBER_MATRIX",
+                bpm: 125,
+                color: "from-fuchsia-500 via-pink-500 to-purple-600",
+                desc: "고속 데이터 정렬 알고리즘에서 착안한 박진감 넘치는 펄스",
+                leadType: "sawtooth"
+            },
+            {
+                id: "mood_sunset",
+                title: "네온 지평선 오프라인 노을",
+                artist: "AI 로컬 신경망",
+                mood: "NEON_SUNSET",
+                bpm: 90,
+                color: "from-orange-400 via-red-500 to-pink-600",
+                desc: "아날로그 신스웨이브 특유의 포근하고 아련한 노스탤지어",
+                leadType: "triangle"
+            },
+            {
+                id: "mood_plasma",
+                title: "하이퍼 하트레이트 마샬",
+                artist: "AI 로컬 신경망",
+                mood: "PLASMA_FIRE",
+                bpm: 140,
+                color: "from-red-500 via-amber-500 to-orange-600",
+                desc: "사용자 한계 심박수와 생체 동조를 극한으로 밀어붙이는 사운드",
+                leadType: "sawtooth"
+            }
+        ];
+
+        // 바이브 캐치 가상 소셜 릴스 피드 데이터베이스 (비주얼 테마 및 상품 결합)
+        const reelsFeedData = [
+            {
+                id: "feed_1",
+                icon: "fa-glasses",
+                title: "사이버 테크웨어 글래스",
+                subtitle: "인간 한계를 초월하는 디스플레이와 사이버펑크 선셋 아우라",
+                caption: "미래형 웨어러블의 정점, 증강현실 스마트 글래스 드디어 실물 언박싱! #테크웨어 #사이버펑크 #스마트안경",
+                background: "linear-gradient(135deg, #090915 0%, #1e1b4b 50%, #4c1d95 100%)",
+                theme: "CYBER_MATRIX",
+                products: [
+                    { name: "AETHER 사이버 기어 글래스", price: "328,000원", platform: "KREAM 최저가", top: "35%", left: "45%" },
+                    { name: "하이테크 패널 오닉스 쉘", price: "89,000원", platform: "무신사", top: "60%", left: "55%" }
+                ]
+            },
+            {
+                id: "feed_2",
+                icon: "fa-shirt",
+                title: "네온 고프코어 윈드브레이커",
+                subtitle: "바람을 찢는 미려한 곡선과 방수 테크 텍스처",
+                caption: "비 오는 어스름한 새벽이나 캠핑 갈 때 걸치는 순간 힙스터 완성되는 프리미엄 고프코어 윈드브레이커! #고프코어 #방수자켓 #캠핑룩",
+                background: "linear-gradient(135deg, #0a010a 0%, #2e1022 50%, #581c3e 100%)",
+                theme: "NEON_SUNSET",
+                products: [
+                    { name: "NEON-CATCH 스펠바운드 자켓", price: "245,000원", platform: "29CM 단독", top: "40%", left: "48%" },
+                    { name: "아웃도어 카고 유틸리티 조거", price: "120,000원", platform: "무신사", top: "70%", left: "42%" }
+                ]
+            },
+            {
+                id: "feed_3",
+                icon: "fa-headphones",
+                title: "크로노스 하이파이 헤드폰",
+                subtitle: "노이즈를 완전 차단하는 액티브 노이즈 캔슬링 극강 음질",
+                caption: "하루 종일 끼고 다녀도 머리 안 아픈, 요즘 인싸들 필수품 사운드 캡슐 헤드폰. #액티브노캔 #음악감상 #패션헤드폰",
+                background: "linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e293b 100%)",
+                theme: "COSMIC_NEBULA",
+                products: [
+                    { name: "CHRONOS 하이파이 노캔 헤드셋", price: "489,000원", platform: "쿠팡 직구 최저가", top: "30%", left: "52%" }
+                ]
+            },
+            {
+                id: "feed_4",
+                icon: "fa-bolt",
+                title: "애슬레틱 네온 트레이너 팩",
+                subtitle: "고강도 기능성 라이프 웨어와 테크니컬 신발",
+                caption: "달릴 때 발목을 든든하게 잡아주고, 생체 주파수에 반응하듯 야광 발광하는 기능성 슈즈 세트! #러닝슈즈 #기능성웨어 #오운완",
+                background: "linear-gradient(135deg, #0f0505 0%, #2d0606 50%, #450a0a 100%)",
+                theme: "PLASMA_FIRE",
+                products: [
+                    { name: "하이퍼 펄스 플라스마 러닝슈즈", price: "189,000원", platform: "네이버 최저가", top: "55%", left: "46%" },
+                    { name: "NPU 컴프레션 애슬레틱 레깅스", price: "68,000원", platform: "공식몰 30%", top: "75%", left: "50%" }
+                ]
+            }
+        ];
+
+        // 시스템 상태 제어 핵심 변수
+        let activeAppMode = "AETHER"; // "AETHER" 또는 "VIBE"
+        let currentTrackIndex = 0;
+        let currentFeedIndex = 0;
+        let isPlaying = false;
+        let audioCtx = null;
+        let analyser = null;
+        let synthesizerTimer = null;
+        let batterySaverActive = false;
+        let speechRecognitionActive = false;
+
+        // 오디오 물리 파이프라인 관리
+        let activeAudioSource = null; // 'synth' 또는 'file'
+        let audioSourceNode = null;
+        const localAudioPlayer = document.getElementById("localAudioPlayer");
+
+        // 오프라인 인공지능 신스 루프용 전도 수치
+        let synthGainNode = null;
+        let sequencerStep = 0;
+        let beatsPerMinute = 60;
+        let dynamicHeartRate = 72;
+
+        // 메인 반응형 제너레이티브 비주얼 엔진 정보
+        const canvas = document.getElementById("generativeCanvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        let animationFrameId = null;
+
+        // 테마 중심 조명값 설정
+        let visualThemeColors = {
+            primary: "rgba(6, 182, 212, 1)",
+            secondary: "rgba(217, 70, 239, 1)",
+            bgColor: "#030306"
+        };
+
+        // 캔버스 사이즈 강제 반응형 조정 및 점진 리셋
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initializeParticles();
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // 오프라인 오디오 신디사이저 엔진 초기화
+        function initAudioEngine() {
+            if (audioCtx) return;
+            
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 64; // 가볍고 고반응 성능 보장 크기
+            
+            synthGainNode = audioCtx.createGain();
+            synthGainNode.gain.setValueAtTime(0.25, audioCtx.currentTime); // 안전 볼륨 확보
+            
+            synthGainNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+
+            try {
+                audioSourceNode = audioCtx.createMediaElementSource(localAudioPlayer);
+                audioSourceNode.connect(analyser);
+            } catch(e) {
+                console.warn("오프라인 오디오 우회 바인딩 유도", e);
+            }
+        }
+
+        // 로컬 오프라인 MP3/WAV 오디오 주입 디코딩
+        const fileInput = document.getElementById("localAudioFile");
+        fileInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            initAudioEngine();
+
+            if (activeAudioSource === 'synth') {
+                clearTimeout(synthesizerTimer);
+            }
+
+            activeAudioSource = 'file';
+
+            const fileURL = URL.createObjectURL(file);
+            localAudioPlayer.src = fileURL;
+
+            // 곡 헤더 정보 업데이트
+            document.getElementById("currentTrackTitle").innerText = file.name.replace(/\.[^/.]+$/, "");
+            document.getElementById("currentTrackArtist").innerText = "내 보관함 기기 음악 (오프라인 무손실)";
+            document.getElementById("currentTrackMood").innerText = "오프라인 웨이브 주파수 스캐너 해독중";
+
+            isPlaying = true;
+            localAudioPlayer.play().then(() => {
+                document.getElementById("playIcon").className = "fa-solid fa-pause text-black";
+                document.getElementById("spinningDisc").classList.remove("hidden");
+                startProgressTrackerForLocalFile();
+            }).catch(err => {
+                showNotification("오디오 가동 승인 대기. 재생 단추를 눌러주십시오.", "fa-triangle-exclamation");
+            });
+
+            switchTrackVisualOnly(Math.floor(Math.random() * playlistPresets.length));
+            showNotification("로컬 독립 음악 파일 연동이 완료되었습니다.", "fa-file-shield");
+        });
+
+        // 로컬 파일 재생 타임라인 트래커
+        let progressInterval = null;
+        function startProgressTrackerForLocalFile() {
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (!isPlaying || activeAudioSource !== 'file') return;
+
+                const cur = localAudioPlayer.currentTime || 0;
+                const dur = localAudioPlayer.duration || 180;
+
+                const formatTime = (secs) => {
+                    const m = Math.floor(secs / 60);
+                    const s = Math.floor(secs % 60);
+                    return `${m}:${s < 10 ? '0' : ''}${s}`;
+                };
+
+                document.getElementById("currentTimeText").innerText = formatTime(cur);
+                document.getElementById("durationText").innerText = isNaN(dur) ? "0:00" : formatTime(dur);
+
+                const pct = (cur / dur) * 100;
+                document.getElementById("progressFill").style.width = `${pct}%`;
+            }, 300);
+        }
+
+        // 영롱한 우주 펜타토닉 불협방지 코드 스케일
+        const scaleNotes = [261.63, 293.66, 311.13, 349.23, 392.00, 440.00, 466.16, 523.25];
+
+        // 오프라인 무한 재생 자가 작곡 엔진 루프
+        function generateProceduralSynthStep() {
+            if (!isPlaying || !audioCtx || activeAudioSource !== 'synth') return;
+
+            const currentTrack = playlistPresets[currentTrackIndex];
+            const bpm = beatsPerMinute;
+            const stepDuration = 60 / bpm / 2; // 8분 음표 스텝 주기
+
+            // 저주파 베이스 주파수 분출 (4스텝 기준)
+            if (sequencerStep % 4 === 0) {
+                playOscillator(scaleNotes[Math.floor(Math.random() * 3)] / 2, "sawtooth", 0.12, stepDuration * 1.6);
+            }
+            
+            // 아름답고 미려한 고음역대 아르페지오 합성
+            if (Math.random() > 0.45) {
+                const noteIndex = Math.floor(Math.random() * scaleNotes.length);
+                const noteFreq = scaleNotes[noteIndex];
+                playOscillator(noteFreq, currentTrack.leadType || "sine", 0.06, stepDuration * 0.9);
+            }
+
+            // 고주파 비트 노이즈 (하이라트 연출)
+            if (sequencerStep % 4 === 2 && currentTrack.mood !== "COSMIC_NEBULA") {
+                playNoiseHit(0.025, 0.06);
+            }
+
+            sequencerStep = (sequencerStep + 1) % 16;
+            synthesizerTimer = setTimeout(generateProceduralSynthStep, stepDuration * 1000);
+        }
+
+        // 개별 발진기 렌더링 함수
+        function playOscillator(frequency, type, volume, duration) {
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+                
+                // 심박에 연동된 주파수 피치 워프 적용 (BPM이 높을수록 미려하게 가속 및 피치업)
+                const pitchShift = dynamicHeartRate / 72;
+                osc.frequency.setValueAtTime(frequency * pitchShift, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(synthGainNode);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {}
+        }
+
+        // 고주파 타악 노이즈 생성기
+        function playNoiseHit(volume, duration) {
+            if (!audioCtx) return;
+            try {
+                const bufferSize = audioCtx.sampleRate * duration;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = "highpass";
+                filter.frequency.value = 8000;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(synthGainNode);
+
+                noise.start();
+                noise.stop(audioCtx.currentTime + duration);
+            } catch(e) {}
+        }
+
+        // 그래픽 파티클 초기화
+        function initializeParticles() {
+            particles = [];
+            const particleCount = batterySaverActive ? 12 : 110;
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 1.6,
+                    vy: (Math.random() - 0.5) * 1.6,
+                    size: Math.random() * 3 + 1,
+                    color: i % 2 === 0 ? visualThemeColors.primary : visualThemeColors.secondary,
+                    alpha: Math.random() * 0.7 + 0.1,
+                    angle: Math.random() * Math.PI * 2,
+                    spinSpeed: (Math.random() - 0.5) * 0.06
+                });
+            }
+        }
+
+        // 실시간 그래픽 렌더링 애니메이션 루프
+        function animateVisuals() {
+            animationFrameId = requestAnimationFrame(animateVisuals);
+            
+            let freqData = new Uint8Array(32);
+            let avgIntensity = 0;
+            if (analyser && isPlaying) {
+                analyser.getByteFrequencyData(freqData);
+                let sum = 0;
+                for (let i = 0; i < freqData.length; i++) {
+                    sum += freqData[i];
+                }
+                avgIntensity = sum / freqData.length;
+            }
+
+            renderAnalyzerBarChart(freqData);
+
+            if (batterySaverActive) {
+                ctx.fillStyle = "rgba(3, 3, 6, 0.3)"; // OLED 배터리 보호 잔상 가속
+            } else {
+                ctx.fillStyle = "rgba(3, 3, 6, 0.12)"; // 미려하고 은은한 잔상
+            }
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const currentTheme = activeAppMode === "AETHER" 
+                ? playlistPresets[currentTrackIndex].mood 
+                : reelsFeedData[currentFeedIndex].theme;
+            
+            if (currentTheme === "COSMIC_NEBULA") {
+                renderCosmicNebula(avgIntensity);
+            } else if (currentTheme === "CYBER_MATRIX") {
+                renderCyberMatrix(avgIntensity, freqData);
+            } else if (currentTheme === "NEON_SUNSET") {
+                renderNeonSunset(avgIntensity);
+            } else if (currentTheme === "PLASMA_FIRE") {
+                renderPlasmaFire(avgIntensity);
+            }
+        }
+
+        // [테마 1] 우주 성운 비주얼 렌더링
+        function renderCosmicNebula(intensity) {
+            const time = Date.now() * 0.0004;
+            const flowSpeed = 1 + (intensity / 110);
+
+            particles.forEach(p => {
+                p.x += Math.cos(time + p.y * 0.005) * p.vx * flowSpeed;
+                p.y += Math.sin(time + p.x * 0.005) * p.vy * flowSpeed;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                const sizeMod = p.size * (1 + (intensity / 255) * 1.5);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, sizeMod, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.alpha;
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1.0;
+
+            const grad = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 10, canvas.width/2, canvas.height/2, 220 + intensity * 2);
+            grad.addColorStop(0, "rgba(6, 182, 212, 0.15)");
+            grad.addColorStop(0.5, "rgba(217, 70, 239, 0.05)");
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(canvas.width/2, canvas.height/2, 220 + intensity * 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // [테마 2] 사이버 매트릭스 비주얼 렌더링
+        function renderCyberMatrix(intensity, freqData) {
+            const gridSpacing = batterySaverActive ? 70 : 45;
+            ctx.strokeStyle = "rgba(6, 182, 212, 0.06)";
+            ctx.lineWidth = 1;
+
+            for (let x = 0; x < canvas.width; x += gridSpacing) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += gridSpacing) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+
+            particles.forEach((p, idx) => {
+                p.x += p.vx * (1 + intensity / 50);
+                p.y += p.vy * (1 + intensity / 50);
+
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                if (idx < particles.length - 1 && !batterySaverActive) {
+                    const nextP = particles[idx + 1];
+                    const dist = Math.hypot(p.x - nextP.x, p.y - nextP.y);
+                    if (dist < 130) {
+                        ctx.strokeStyle = "rgba(217, 70, 239, " + (0.12 - dist/900) + ")";
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(nextP.x, nextP.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+        }
+
+        // [테마 3] 네온 선셋 비주얼 렌더링
+        function renderNeonSunset(intensity) {
+            const horizon = canvas.height * 0.65;
+            
+            // 저녁 노을 하늘 그라데이션
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+            skyGrad.addColorStop(0, "#05010a");
+            skyGrad.addColorStop(0.5, "#1f0330");
+            skyGrad.addColorStop(1, "#44094a");
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, canvas.width, horizon);
+
+            ctx.strokeStyle = "rgba(217, 70, 239, 0.3)";
+            ctx.lineWidth = 1;
+            
+            // 지평선 원근 투사 그리드
+            const linesCount = 16;
+            for (let i = 0; i <= linesCount; i++) {
+                const ratio = i / linesCount;
+                const startX = canvas.width * ratio;
+                const endX = (canvas.width * 2) * (ratio - 0.5) + canvas.width/2;
+                ctx.beginPath();
+                ctx.moveTo(startX, horizon);
+                ctx.lineTo(endX, canvas.height);
+                ctx.stroke();
+            }
+
+            // 원근에 맞춰 다가오는 횡선 수평 애니메이션
+            const time = (Date.now() * 0.04) % 100;
+            const horizontalLineCount = 7;
+            for (let i = 0; i < horizontalLineCount; i++) {
+                const norm = (i + time/100) / horizontalLineCount;
+                const gridY = horizon + (canvas.height - horizon) * Math.pow(norm, 2.5);
+                ctx.strokeStyle = `rgba(217, 70, 239, ${0.1 + norm * 0.35})`;
+                ctx.beginPath();
+                ctx.moveTo(0, gridY);
+                ctx.lineTo(canvas.width, gridY);
+                ctx.stroke();
+            }
+
+            // 아날로그 신스 태양 맥동 시각화
+            const sunRadius = 70 + intensity * 0.35;
+            const sunX = canvas.width / 2;
+            const sunY = horizon - 20;
+
+            const sunGrad = ctx.createLinearGradient(0, sunY - sunRadius, 0, sunY + sunRadius);
+            sunGrad.addColorStop(0, "#fde047");
+            sunGrad.addColorStop(0.5, "#f97316");
+            sunGrad.addColorStop(1, "#ef4444");
+
+            ctx.fillStyle = sunGrad;
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, sunRadius, Math.PI, 0);
+            ctx.fill();
+
+            // 가로 슬릿 커팅
+            ctx.fillStyle = "#030306";
+            for (let y = sunY - sunRadius; y < sunY; y += 12) {
+                const slitHeight = 3 + (y - (sunY - sunRadius)) / 9;
+                ctx.fillRect(sunX - sunRadius - 10, y, sunRadius * 2 + 20, slitHeight);
+            }
+        }
+
+        // [테마 4] 플라스마 화력 비주얼 렌더링
+        function renderPlasmaFire(intensity) {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            particles.forEach((p, idx) => {
+                p.angle += p.spinSpeed * (1 + intensity / 80);
+                const radialDistance = 110 + intensity * 1.4 + (idx * 2.2);
+                
+                p.x = centerX + Math.cos(p.angle) * radialDistance;
+                p.y = centerY + Math.sin(p.angle) * radialDistance;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * (1 + intensity/90), 0, Math.PI*2);
+                ctx.fillStyle = `rgba(239, 68, 68, ${p.alpha})`;
+                ctx.fill();
+
+                if (!batterySaverActive && idx % 3 === 0) {
+                    ctx.strokeStyle = "rgba(249, 115, 22, 0.07)";
+                    ctx.beginPath();
+                    ctx.moveTo(centerX, centerY);
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+                }
+            });
+
+            const pulseRadius = 40 + intensity * 1.1;
+            const radialGrad = ctx.createRadialGradient(centerX, centerY, 5, centerX, centerY, pulseRadius);
+            radialGrad.addColorStop(0, "rgba(249, 115, 22, 0.35)");
+            radialGrad.addColorStop(0.8, "rgba(239, 68, 68, 0.08)");
+            radialGrad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = radialGrad;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, pulseRadius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // 실시간 오디오 뷰어 바형 이퀄라이저 렌더링
+        function renderAnalyzerBarChart(freqData) {
+            const container = document.getElementById("audioSpectrumContainer");
+            if (!container) return;
+            container.innerHTML = "";
+            const totalBars = 32;
+
+            for (let i = 0; i < totalBars; i++) {
+                const value = freqData[i % freqData.length] || 0;
+                const percent = (value / 255) * 100;
+                
+                const bar = document.createElement("div");
+                const currentTrackColor = playlistPresets[currentTrackIndex].color;
+                bar.className = `w-1.5 rounded-t bg-gradient-to-t ${currentTrackColor} transition-all duration-75`;
+                bar.style.height = `${Math.max(8, percent)}%`;
+                container.appendChild(bar);
+            }
+        }
+
+        // 지능형 한국어 오프라인 음성 엔진 탑재
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'ko-KR';
+            recognition.interimResults = false;
+
+            recognition.onstart = () => {
+                speechRecognitionActive = true;
+                document.getElementById("pulseRing").classList.add("pulse-ring-active");
+                document.getElementById("micIcon").className = "fa-solid fa-microphone-lines text-rose-500 animate-pulse";
+                document.getElementById("aiPromptTitle").innerText = "음성을 해독하고 있습니다...";
+                document.getElementById("neuralScanLine").classList.remove("hidden");
+            };
+
+            recognition.onresult = (event) => {
+                const speechResult = event.results[0][0].transcript;
+                processSystemCommand(speechResult);
+            };
+
+            recognition.onerror = (event) => {
+                console.warn("오프라인 음성 하드웨어 제한 발견(키패드 입력으로 우회)", event.error);
+                showNotification("독립 음성 인식 지연됨. 단축 커맨더 터치를 추천합니다.", "fa-wifi");
+                stopSpeechEngine();
+            };
+
+            recognition.onend = () => {
+                stopSpeechEngine();
+            };
+        }
+
+        function stopSpeechEngine() {
+            speechRecognitionActive = false;
+            document.getElementById("pulseRing").classList.remove("pulse-ring-active");
+            document.getElementById("micIcon").className = "fa-solid fa-microphone text-white";
+            document.getElementById("neuralScanLine").classList.add("hidden");
+        }
+
+        // 한국어 자연어 오프라인 규칙 해석 모듈
+        function processSystemCommand(text) {
+            document.getElementById("manualCommandInput").value = text;
+            
+            const aiPromptTitle = document.getElementById("aiPromptTitle");
+            const neuralArtStatus = document.getElementById("neuralArtStatus");
+
+            aiPromptTitle.innerText = `"${text}"`;
+            neuralArtStatus.innerHTML = `<i class="fa-solid fa-brain animate-pulse mr-1.5 text-cyan-400"></i> 오프라인 로컬 데이터 연산 분석 중...`;
+
+            setTimeout(() => {
+                const cleanText = text.toLowerCase();
+                
+                // 쇼핑/패션 의사 검증 분기
+                if (cleanText.includes("쇼핑") || cleanText.includes("패션") || cleanText.includes("옷") || cleanText.includes("안경") || cleanText.includes("헤드폰") || cleanText.includes("바이브")) {
+                    switchAppMode("VIBE");
+                    
+                    if (cleanText.includes("안경") || cleanText.includes("테크")) {
+                        loadFeedItem(0);
+                    } else if (cleanText.includes("자켓") || cleanText.includes("고프코어")) {
+                        loadFeedItem(1);
+                    } else if (cleanText.includes("헤드폰") || cleanText.includes("헤드셋")) {
+                        loadFeedItem(2);
+                    } else {
+                        loadFeedItem(Math.floor(Math.random() * reelsFeedData.length));
+                    }
+                    
+                    neuralArtStatus.innerHTML = `<span class="text-fuchsia-400 font-bold">인식 성공:</span> 옷/테크 관련 바이브 쇼핑 피드로 전환 완료.`;
+                    showNotification("의류 매핑 분석 활성화 완료", "fa-bag-shopping");
+                } 
+                // 음악/에테르 명상 가동 분기
+                else {
+                    switchAppMode("AETHER");
+                    let matchedIndex = 0;
+
+                    if (cleanText.includes("테크노") || cleanText.includes("신나") || cleanText.includes("사이버")) {
+                        matchedIndex = 1;
+                    } else if (cleanText.includes("잔잔") || cleanText.includes("명상") || cleanText.includes("우주") || cleanText.includes("조용")) {
+                        matchedIndex = 0;
+                    } else if (cleanText.includes("노을") || cleanText.includes("지평선") || cleanText.includes("감성") || cleanText.includes("레트로")) {
+                        matchedIndex = 2;
+                    } else if (cleanText.includes("심장") || cleanText.includes("러닝") || cleanText.includes("격렬") || cleanText.includes("플라스마")) {
+                        matchedIndex = 3;
+                    } else {
+                        matchedIndex = Math.floor(Math.random() * playlistPresets.length);
+                    }
+
+                    switchTrack(matchedIndex);
+                    neuralArtStatus.innerHTML = `<span class="text-cyan-400 font-bold">인식 성공:</span> 에테르 음원 테마 '${playlistPresets[matchedIndex].title}'로 가동합니다.`;
+                    showNotification(`에테르 테마 전환: ${playlistPresets[matchedIndex].title}`, "fa-compact-disc");
+                }
+            }, 800);
+        }
+
+        // 서비스 모드 변환 함수 (AETHER vs VIBE-CATCH)
+        function switchAppMode(mode) {
+            activeAppMode = mode;
+            const aetherView = document.getElementById("aetherViewContainer");
+            const vibeView = document.getElementById("vibeViewContainer");
+            const btnAether = document.getElementById("switchToAetherBtn");
+            const btnVibe = document.getElementById("switchToVibeBtn");
+
+            if (mode === "AETHER") {
+                aetherView.classList.remove("hidden");
+                vibeView.classList.add("hidden");
+                btnAether.className = "flex flex-col items-center justify-center p-4 rounded-2xl border bg-gradient-to-tr from-cyan-950/40 to-cyan-900/10 border-cyan-500/30 text-cyan-400 hover:scale-[1.02] transition-all duration-300";
+                btnVibe.className = "flex flex-col items-center justify-center p-4 rounded-2xl border bg-black/40 border-gray-800 text-gray-400 hover:border-fuchsia-500/30 hover:text-fuchsia-400 hover:scale-[1.02] transition-all duration-300";
+                
+                // 테마 비주얼 리싱크
+                switchTrackVisualOnly(currentTrackIndex);
+            } else {
+                aetherView.classList.add("hidden");
+                vibeView.classList.remove("hidden");
+                btnAether.className = "flex flex-col items-center justify-center p-4 rounded-2xl border bg-black/40 border-gray-800 text-gray-400 hover:border-cyan-500/30 hover:text-cyan-400 hover:scale-[1.02] transition-all duration-300";
+                btnVibe.className = "flex flex-col items-center justify-center p-4 rounded-2xl border bg-gradient-to-tr from-fuchsia-950/40 to-fuchsia-900/10 border-fuchsia-500/30 text-fuchsia-400 hover:scale-[1.02] transition-all duration-300";
+                
+                // 피드 인덱스 동기화 및 스캔 라벨 준비
+                loadFeedItem(currentFeedIndex);
+            }
+            initializeParticles();
+        }
+
+        document.getElementById("switchToAetherBtn").addEventListener("click", () => switchAppMode("AETHER"));
+        document.getElementById("switchToVibeBtn").addEventListener("click", () => switchAppMode("VIBE"));
+
+        // 스마트 워치 심박수 연동 및 슬라이더 제어
+        const heartRateSlider = document.getElementById("heartRateSlider");
+        const heartRateVal = document.getElementById("heartRateVal");
+        const tensionVal = document.getElementById("tensionVal");
+        const navHeartRateText = document.getElementById("navHeartRateText");
+
+        heartRateSlider.addEventListener("input", (e) => {
+            const val = parseInt(e.target.value);
+            heartRateVal.innerText = val;
+            dynamicHeartRate = val;
+            beatsPerMinute = val;
+
+            navHeartRateText.innerText = `스마트워치 심박 바이오 동조 활성 (${val} BPM)`;
+
+            // 심박 상태별 자율 신경 해석
+            if (val < 70) {
+                tensionVal.innerText = "자연스러운 명상 및 릴렉스";
+                tensionVal.className = "font-bold text-sky-400";
+            } else if (val >= 70 && val < 110) {
+                tensionVal.innerText = "쾌적한 일상 활동 모드";
+                tensionVal.className = "font-bold text-yellow-400";
+            } else {
+                tensionVal.innerText = "한계 애슬레틱 심박 가속상태";
+                tensionVal.className = "font-bold text-rose-500 animate-pulse";
+                
+                // 간지 연출 시너지: 고심박 시 자동으로 피드를 스포츠웨어로 추천 제안
+                if (activeAppMode === "VIBE" && currentFeedIndex !== 3) {
+                    loadFeedItem(3);
+                    showNotification("맥박수 급상승 감지: 애슬레틱 액티브 기어로 자동 포착", "fa-bolt");
+                }
+            }
+        });
+
+        // 초절전 에코 NPU 최적화 토글
+        const batterySaverToggle = document.getElementById("batterySaverToggle");
+        const darkOverlay = document.getElementById("darkOverlay");
+        const powerSaverText = document.getElementById("powerSaverText");
+
+        batterySaverToggle.addEventListener("change", (e) => {
+            batterySaverActive = e.target.checked;
+            
+            if (batterySaverActive) {
+                darkOverlay.classList.remove("bg-opacity-20");
+                darkOverlay.classList.add("bg-opacity-80"); // 완전 OLED 블랙 유도
+                powerSaverText.innerText = "NPU 전력 절전 가동중 (GPU 절약)";
+                powerSaverText.className = "text-emerald-400 font-bold animate-pulse";
+                showNotification("초절전 하드웨어 보호 모드를 즉시 활성화했습니다.", "fa-leaf");
+            } else {
+                darkOverlay.classList.remove("bg-opacity-80");
+                darkOverlay.classList.add("bg-opacity-20");
+                powerSaverText.innerText = "NPU 전력 최적화: 대기";
+                powerSaverText.className = "text-gray-400";
+                showNotification("그래픽 주사 가속 및 광채 마스킹을 해제했습니다.", "fa-bolt");
+            }
+            initializeParticles();
+        });
+
+        // 바이브 캐치 릴스 피드 연동 함수
+        function loadFeedItem(index) {
+            currentFeedIndex = index;
+            const feed = reelsFeedData[index];
+
+            // 비디오 쉘 내부 정보 변경
+            document.getElementById("reelsCenterIcon").className = `fa-solid ${feed.icon} text-4xl text-cyan-400`;
+            document.getElementById("reelsTitle").innerText = feed.title;
+            document.getElementById("reelsSubtitle").innerText = feed.subtitle;
+            document.getElementById("reelsCaption").innerText = feed.caption;
+            document.getElementById("reelsAnimationBackground").style.background = feed.background;
+
+            // 시각 테마 동시 교정
+            if (feed.theme === "COSMIC_NEBULA") {
+                visualThemeColors.primary = "rgba(6, 182, 212, 1)";
+                visualThemeColors.secondary = "rgba(59, 130, 246, 1)";
+            } else if (feed.theme === "CYBER_MATRIX") {
+                visualThemeColors.primary = "rgba(217, 70, 239, 1)";
+                visualThemeColors.secondary = "rgba(168, 85, 247, 1)";
+            } else if (feed.theme === "NEON_SUNSET") {
+                visualThemeColors.primary = "rgba(249, 115, 22, 1)";
+                visualThemeColors.secondary = "rgba(236, 72, 153, 1)";
+            } else if (feed.theme === "PLASMA_FIRE") {
+                visualThemeColors.primary = "rgba(239, 68, 68, 1)";
+                visualThemeColors.secondary = "rgba(249, 115, 22, 1)";
+            }
+
+            // 구 모델들의 구식 랜드마크 비활성화 처리
+            const tagContainer = document.getElementById("productTagContainer");
+            tagContainer.innerHTML = "";
+            document.getElementById("aiScanOverlay").classList.add("hidden");
+
+            // 하단 맞춤 추천 상품 목록 업데이트
+            renderCuratedProducts(feed.products);
+            initializeParticles();
+        }
+
+        // AI 스캔 이펙트 및 스팟 스티커 매핑
+        document.getElementById("triggerAIScanBtn").addEventListener("click", () => {
+            const overlay = document.getElementById("aiScanOverlay");
+            overlay.classList.remove("hidden");
+            showNotification("실시간 AI 비주얼 레이더 분석 스캔을 개시합니다.", "fa-wand-magic-sparkles");
+
+            setTimeout(() => {
+                const feed = reelsFeedData[currentFeedIndex];
+                const tagContainer = document.getElementById("productTagContainer");
+                tagContainer.innerHTML = "";
+
+                feed.products.forEach(prod => {
+                    const el = document.createElement("div");
+                    // 100% 터치 및 클릭 가능한 상품 태그 부착
+                    el.className = "absolute pointer-events-auto cursor-pointer flex items-center group z-30 transition-all duration-300";
+                    el.style.top = prod.top;
+                    el.style.left = prod.left;
+
+                    el.innerHTML = `
+                        <div class="relative flex items-center justify-center">
+                            <!-- 물방울 맥동 파동 -->
+                            <div class="absolute w-6 h-6 bg-cyan-400/50 rounded-full animate-ping"></div>
+                            <div class="w-3.5 h-3.5 bg-cyan-400 rounded-full border border-white relative z-10"></div>
+                        </div>
+                        <div class="ml-2 bg-black/85 backdrop-blur-md px-3 py-2 rounded-xl border border-cyan-500/30 max-w-[180px] shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="block text-[8px] font-code text-cyan-400 tracking-widest">${prod.platform}</span>
+                            <span class="block text-xs font-bold text-white truncate">${prod.name}</span>
+                            <span class="block text-[10px] font-code text-fuchsia-400 font-bold">${prod.price}</span>
+                        </div>
+                    `;
+
+                    el.addEventListener("click", () => {
+                        openCheckoutModal(prod.name, prod.price);
+                    });
+
+                    tagContainer.appendChild(el);
+                });
+
+                showNotification("AI 비주얼 매핑 완료: 상품명과 가격 해독에 성공했습니다.", "fa-circle-check");
+            }, 1200);
+        });
+
+        // 쇼핑 피드 리스트 맞춤 추천 렌더러
+        function renderCuratedProducts(products) {
+            const grid = document.getElementById("curatedProductsGrid");
+            grid.innerHTML = "";
+
+            products.forEach(prod => {
+                const card = document.createElement("div");
+                card.className = "bg-black/50 border border-white/5 p-4 rounded-2xl flex justify-between items-center hover:border-cyan-500/20 transition-all duration-300";
+                
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3 truncate">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-gray-900 to-gray-800 border border-white/10 flex items-center justify-center text-cyan-400">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <div class="truncate">
+                            <span class="block text-[8px] font-code text-gray-500">${prod.platform}</span>
+                            <h5 class="text-xs font-bold text-white truncate max-w-[160px]">${prod.name}</h5>
+                            <span class="text-xs font-bold text-cyan-400 font-code block mt-0.5">${prod.price}</span>
+                        </div>
+                    </div>
+                    <button class="bg-gradient-to-r from-cyan-400 to-indigo-500 hover:opacity-90 text-black text-[10px] font-orbitron font-bold px-3 py-2 rounded-xl transition-all">
+                        1-TAP 구매
+                    </button>
+                `;
+
+                card.querySelector("button").addEventListener("click", () => {
+                    openCheckoutModal(prod.name, prod.price);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // 간편 결제 팝업 모달 제어
+        const checkoutModal = document.getElementById("checkoutModal");
+        const checkoutProductName = document.getElementById("checkoutProductName");
+        const checkoutProductPrice = document.getElementById("checkoutProductPrice");
+
+        function openCheckoutModal(name, price) {
+            checkoutProductName.innerText = name;
+            checkoutProductPrice.innerText = price;
+            checkoutModal.classList.remove("hidden");
+        }
+
+        document.getElementById("closeCheckoutBtn").addEventListener("click", () => {
+            checkoutModal.classList.add("hidden");
+        });
+
+        document.getElementById("completePurchaseBtn").addEventListener("click", () => {
+            checkoutModal.classList.add("hidden");
+            showNotification("1-TAP 즉시 구매 승인 완료! 안심 배송을 개시합니다.", "fa-truck-fast");
+        });
+
+        // 피드 이전/다음 버튼 제어
+        document.getElementById("prevFeedBtn").addEventListener("click", () => {
+            let nextIdx = currentFeedIndex - 1;
+            if (nextIdx < 0) nextIdx = reelsFeedData.length - 1;
+            loadFeedItem(nextIdx);
+        });
+
+        document.getElementById("nextFeedBtn").addEventListener("click", () => {
+            let nextIdx = (currentFeedIndex + 1) % reelsFeedData.length;
+            loadFeedItem(nextIdx);
+        });
+
+
+        // 에테르 플레이리스트 가시 구조 렌더링
+        function renderPlaylist() {
+            const container = document.getElementById("playlistContainer");
+            container.innerHTML = "";
+
+            playlistPresets.forEach((item, index) => {
+                const isSelected = index === currentTrackIndex && activeAudioSource === 'synth';
+                const card = document.createElement("div");
+                
+                card.className = `p-3.5 rounded-2xl flex items-center justify-between cursor-pointer border transition-all ${
+                    isSelected 
+                    ? "bg-gradient-to-r from-gray-950 to-gray-900 border-cyan-500/50 shadow-lg shadow-cyan-500/5" 
+                    : "bg-black/50 hover:bg-black/75 border-white/5 hover:border-white/10"
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3 truncate">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr ${item.color} flex items-center justify-center text-xs text-white">
+                            <i class="fa-solid fa-compact-disc ${isSelected && isPlaying ? "animate-spin" : ""}"></i>
+                        </div>
+                        <div class="truncate">
+                            <h5 class="text-xs font-bold ${isSelected ? "text-cyan-400" : "text-white"} truncate">${item.title}</h5>
+                            <p class="text-[10px] text-gray-500 truncate">${item.bpm} BPM | ${item.desc}</p>
+                        </div>
+                    </div>
+                    ${isSelected && isPlaying ? '<span class="flex h-1.5 w-1.5 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyan-500"></span></span>' : ""}
+                `;
+
+                card.addEventListener("click", () => {
+                    switchTrack(index);
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        // 가상 트랙 진행 타임라인
+        let duration = 180;
+        let currentTime = 0;
+
+        function startProgressTracker() {
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (!isPlaying || activeAudioSource !== 'synth') return;
+                
+                currentTime = (currentTime + 1) % duration;
+                
+                const formatTime = (secs) => {
+                    const m = Math.floor(secs / 60);
+                    const s = secs % 60;
+                    return `${m}:${s < 10 ? '0' : ''}${s}`;
+                };
+
+                document.getElementById("currentTimeText").innerText = formatTime(currentTime);
+                document.getElementById("durationText").innerText = formatTime(duration);
+                
+                const pct = (currentTime / duration) * 100;
+                document.getElementById("progressFill").style.width = `${pct}%`;
+            }, 1000);
+        }
+
+        // 비주얼 테마 단독 스위치 기능 (MP3 가동시 연동)
+        function switchTrackVisualOnly(index) {
+            currentTrackIndex = index;
+            const track = playlistPresets[index];
+
+            if (track.mood === "COSMIC_NEBULA") {
+                visualThemeColors.primary = "rgba(6, 182, 212, 1)";
+                visualThemeColors.secondary = "rgba(59, 130, 246, 1)";
+            } else if (track.mood === "CYBER_MATRIX") {
+                visualThemeColors.primary = "rgba(217, 70, 239, 1)";
+                visualThemeColors.secondary = "rgba(168, 85, 247, 1)";
+            } else if (track.mood === "NEON_SUNSET") {
+                visualThemeColors.primary = "rgba(249, 115, 22, 1)";
+                visualThemeColors.secondary = "rgba(236, 72, 153, 1)";
+            } else if (track.mood === "PLASMA_FIRE") {
+                visualThemeColors.primary = "rgba(239, 68, 68, 1)";
+                visualThemeColors.secondary = "rgba(249, 115, 22, 1)";
+            }
+
+            initializeParticles();
+        }
+
+        // 메인 에테르 사운드 트랙 전환
+        function switchTrack(index) {
+            localAudioPlayer.pause();
+            activeAudioSource = 'synth';
+
+            currentTrackIndex = index;
+            const track = playlistPresets[index];
+
+            beatsPerMinute = track.bpm;
+            heartRateSlider.value = track.bpm;
+            heartRateVal.innerText = track.bpm;
+            dynamicHeartRate = track.bpm;
+
+            document.getElementById("currentTrackTitle").innerText = track.title;
+            document.getElementById("currentTrackMood").innerText = track.desc;
+            document.getElementById("currentTrackArtist").innerText = track.artist;
+
+            switchTrackVisualOnly(index);
+            renderPlaylist();
+
+            if (isPlaying) {
+                clearTimeout(synthesizerTimer);
+                currentTime = 0;
+                generateProceduralSynthStep();
+                startProgressTracker();
+            }
+        }
+
+        // 재생/일시정지 제어기
+        const playPauseBtn = document.getElementById("playPauseBtn");
+        const playIcon = document.getElementById("playIcon");
+        const spinningDisc = document.getElementById("spinningDisc");
+
+        playPauseBtn.addEventListener("click", () => {
+            initAudioEngine();
+            
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isPlaying = !isPlaying;
+
+            if (isPlaying) {
+                playIcon.className = "fa-solid fa-pause text-black";
+                playPauseBtn.className = "w-14 h-14 rounded-full bg-fuchsia-500 hover:bg-fuchsia-400 text-black flex items-center justify-center text-xl transition-all shadow-lg shadow-fuchsia-500/20 cursor-pointer";
+                spinningDisc.classList.remove("hidden");
+
+                if (!activeAudioSource) {
+                    activeAudioSource = 'synth';
+                }
+
+                if (activeAudioSource === 'synth') {
+                    generateProceduralSynthStep();
+                    startProgressTracker();
+                } else {
+                    localAudioPlayer.play();
+                    startProgressTrackerForLocalFile();
+                }
+
+                showNotification("로컬 독립 사운드 엔진을 해독 기동했습니다.", "fa-play");
+            } else {
+                playIcon.className = "fa-solid fa-play ml-0.5 text-black";
+                playPauseBtn.className = "w-14 h-14 rounded-full bg-cyan-500 hover:bg-cyan-400 text-black flex items-center justify-center text-xl transition-all shadow-lg shadow-cyan-500/20 cursor-pointer";
+                spinningDisc.classList.add("hidden");
+
+                if (activeAudioSource === 'synth') {
+                    clearTimeout(synthesizerTimer);
+                } else {
+                    localAudioPlayer.pause();
+                }
+
+                showNotification("사운드 합성 주파수 발진을 보류합니다.", "fa-pause");
+            }
+            renderPlaylist();
+        });
+
+        document.getElementById("prevTrackBtn").addEventListener("click", () => {
+            let nextIdx = currentTrackIndex - 1;
+            if (nextIdx < 0) nextIdx = playlistPresets.length - 1;
+            switchTrack(nextIdx);
+        });
+
+        document.getElementById("nextTrackBtn").addEventListener("click", () => {
+            let nextIdx = (currentTrackIndex + 1) % playlistPresets.length;
+            switchTrack(nextIdx);
+        });
+
+        // 신규 커스텀 조립 모달 트리거
+        const newMoodModal = document.getElementById("newMoodModal");
+        const addNewTrackBtn = document.getElementById("addNewTrackBtn");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+        const modalSaveBtn = document.getElementById("modalSaveBtn");
+
+        addNewTrackBtn.addEventListener("click", () => {
+            newMoodModal.classList.remove("hidden");
+        });
+
+        closeModalBtn.addEventListener("click", () => {
+            newMoodModal.classList.add("hidden");
+        });
+
+        modalSaveBtn.addEventListener("click", () => {
+            const moodName = document.getElementById("modalMoodName").value.trim();
+            const bpmValue = parseInt(document.getElementById("modalMoodBpm").value) || 100;
+            const visualTheme = document.getElementById("modalVisualTheme").value;
+
+            if (!moodName) {
+                showNotification("새롭게 합성할 주파수 태그 명칭을 적어주세요.", "fa-triangle-exclamation");
+                return;
+            }
+
+            let chosenColor = "from-teal-500 to-emerald-600";
+            if (visualTheme === "CYBER_MATRIX") chosenColor = "from-fuchsia-500 to-indigo-600";
+            if (visualTheme === "NEON_SUNSET") chosenColor = "from-amber-400 to-rose-600";
+            if (visualTheme === "PLASMA_FIRE") chosenColor = "from-red-600 to-orange-500";
+
+            const customTrackPreset = {
+                id: "mood_custom_" + Date.now(),
+                title: moodName,
+                artist: "커스텀 컴파일 주파수",
+                mood: visualTheme,
+                bpm: bpmValue,
+                color: chosenColor,
+                desc: `독립 조립 채널: ${bpmValue} BPM 합성 규격`,
+                leadType: visualTheme === "COSMIC_NEBULA" ? "sine" : "sawtooth"
+            };
+
+            playlistPresets.push(customTrackPreset);
+            newMoodModal.classList.add("hidden");
+            
+            switchTrack(playlistPresets.length - 1);
+            showNotification(`새 커스텀 사운드가 추가 및 로딩되었습니다: ${moodName}`, "fa-plus");
+            document.getElementById("modalMoodName").value = "";
+        });
+
+        // 음성 마이크 가동 버튼
+        document.getElementById("voiceRecBtn").addEventListener("click", () => {
+            if (!recognition) {
+                showNotification("로컬 음성 인식 모듈이 미지원 상태입니다. 텍스트 명령어를 입력하세요.", "fa-microphone-slash");
+                return;
+            }
+
+            if (speechRecognitionActive) {
+                recognition.stop();
+                stopSpeechEngine();
+            } else {
+                try {
+                    recognition.start();
+                } catch(e) {
+                    recognition.stop();
+                }
+            }
+        });
+
+        document.getElementById("manualCommandBtn").addEventListener("click", () => {
+            const cmd = document.getElementById("manualCommandInput").value.trim();
+            if (cmd) {
+                processSystemCommand(cmd);
+            }
+        });
+
+        document.getElementById("manualCommandInput").addEventListener("keypress", (e) => {
+            if (e.key === 'Enter') {
+                const cmd = e.target.value.trim();
+                if (cmd) processSystemCommand(cmd);
+            }
+        });
+
+        // 미래형 네온 토스트 구현
+        function showNotification(text, iconClass) {
+            const notif = document.getElementById("customNotification");
+            const notifText = document.getElementById("notificationText");
+            const notifIcon = document.getElementById("notificationIcon");
+
+            notifText.innerText = text;
+            notifIcon.className = `fa-solid ${iconClass || 'fa-circle-info'} text-cyan-400`;
+
+            notif.classList.remove("translate-y-24", "opacity-0");
+            notif.classList.add("translate-y-0", "opacity-100");
+
+            setTimeout(() => {
+                notif.classList.remove("translate-y-0", "opacity-100");
+                notif.classList.add("translate-y-24", "opacity-0");
+            }, 3200);
+        }
+
+        // 초기 기기 온로드 셋업
+        window.onload = function() {
+            renderPlaylist();
+            initializeParticles();
+            animateVisuals();
+
+            // VIBE-CATCH 가상 쇼핑 피드 로드
+            loadFeedItem(0);
+
+            // 리얼 배터리 API 연동
+            if (navigator.getBattery) {
+                navigator.getBattery().then(battery => {
+                    function updateBatteryHUD() {
+                        const lvl = Math.floor(battery.level * 100);
+                        document.getElementById("powerSaverText").innerText = `NPU 전력 최적화: 대기 (${lvl}%)`;
+                        
+                        const icon = document.getElementById("batteryIcon");
+                        if (lvl > 80) icon.className = "fa-solid fa-battery-full text-emerald-400";
+                        else if (lvl > 40) icon.className = "fa-solid fa-battery-three-quarters text-yellow-400";
+                        else icon.className = "fa-solid fa-battery-quarter text-rose-500 animate-bounce";
+                    }
+                    updateBatteryHUD();
+                    battery.addEventListener('levelchange', updateBatteryHUD);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
